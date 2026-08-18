@@ -407,6 +407,90 @@ test('rule: signed-off-by', (t) => {
     Rule.validate(context)
   })
 
+  t.test('denylisted bot email fails validation', (tt) => {
+    tt.plan(7)
+    const v = new Validator()
+    const context = new Commit({
+      sha: 'e7c077c610afa371430180fbd447bfef60ebc5ea',
+      author: {
+        name: 'Foo',
+        email: 'foo@example.com',
+        date: '2016-04-12T19:42:23Z'
+      },
+      message: 'test: fix something\n' +
+               '\n' +
+               'Some description.\n' +
+               '\n' +
+               'Signed-off-by: Codex <codex@openai.com>\n' +
+               'PR-URL: https://github.com/nodejs/node/pull/1234\n' +
+               'Reviewed-By: Bar <bar@example.com>'
+    }, v)
+
+    context.report = (opts) => {
+      tt.pass('called report')
+      tt.equal(opts.id, 'signed-off-by', 'id')
+      tt.equal(opts.message,
+        '"Signed-off-by" email belongs to a bot or AI agent', 'message')
+      tt.equal(opts.string,
+        'Signed-off-by: Codex <codex@openai.com>', 'string')
+      tt.equal(opts.line, 3, 'line')
+      tt.equal(opts.column, 0, 'column')
+      tt.equal(opts.level, 'fail', 'level')
+    }
+
+    Rule.validate(context)
+  })
+
+  t.test('denylisted bot email check is case-insensitive', (tt) => {
+    tt.plan(2)
+    const v = new Validator()
+    const context = new Commit({
+      sha: 'e7c077c610afa371430180fbd447bfef60ebc5ea',
+      author: {
+        name: 'Foo',
+        email: 'foo@example.com',
+        date: '2016-04-12T19:42:23Z'
+      },
+      message: 'test: fix something\n' +
+               '\n' +
+               'Signed-off-by: Codex <CODEX@OPENAI.COM>\n' +
+               'PR-URL: https://github.com/nodejs/node/pull/1234\n' +
+               'Reviewed-By: Bar <bar@example.com>'
+    }, v)
+
+    context.report = (opts) => {
+      tt.equal(opts.message,
+        '"Signed-off-by" email belongs to a bot or AI agent', 'message')
+      tt.equal(opts.level, 'fail', 'level')
+    }
+
+    Rule.validate(context)
+  })
+
+  t.test('denylisted bot email is checked before commit exemptions', (tt) => {
+    tt.plan(2)
+    const v = new Validator()
+    const context = new Commit({
+      sha: 'e7c077c610afa371430180fbd447bfef60ebc5ea',
+      author: {
+        name: 'Codex',
+        email: 'codex@openai.com',
+        date: '2016-04-12T19:42:23Z'
+      },
+      message: '2024-01-01, Version 22.0.0 (Current)\n' +
+               '\n' +
+               'Signed-off-by: Codex <codex@openai.com>'
+    }, v)
+
+    context.report = (opts) => {
+      tt.equal(opts.message,
+        '"Signed-off-by" email belongs to a bot or AI agent', 'message')
+      tt.equal(opts.level, 'fail', 'level')
+    }
+
+    Rule.validate(context)
+  })
+
   t.test('bot author with sign-off - name with [bot] suffix', (tt) => {
     tt.plan(7)
     const v = new Validator()
