@@ -1,4 +1,4 @@
-import { test } from 'tap'
+import { test } from './common.mjs'
 import BaseRule from '../lib/rule.js'
 
 test('Base Rule Test', (t) => {

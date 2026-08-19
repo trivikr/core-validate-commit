@@ -1,4 +1,4 @@
-import { test } from 'tap'
+import { test } from './common.mjs'
 import { readFileSync } from 'node:fs'
 import { spawn } from 'node:child_process'
 import subsystems from '../lib/rules/subsystem.js'

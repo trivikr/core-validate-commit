@@ -1,4 +1,4 @@
-import { test } from 'tap'
+import { test } from '../common.mjs'
 import Rule from '../../lib/rules/pr-url.js'
 const MISSING_PR_URL = 'Commit must have a PR-URL.'
 const INVALID_PR_URL = 'PR-URL must be a GitHub pull request URL.'

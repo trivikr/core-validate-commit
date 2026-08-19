@@ -1,4 +1,4 @@
-import { test } from 'tap'
+import { test } from './common.mjs'
 import Parser from '../lib/gitlint-parser.js'
 
 test('Parser', (t) => {

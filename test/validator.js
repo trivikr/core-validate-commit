@@ -1,4 +1,4 @@
-import { test } from 'tap'
+import { test } from './common.mjs'
 import Validator from '../lib/validator.js'
 import { readFileSync } from 'node:fs'
 

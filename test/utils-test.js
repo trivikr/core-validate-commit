@@ -1,4 +1,4 @@
-import { test } from 'tap'
+import { test } from './common.mjs'
 import * as utils from '../lib/utils.js'
 
 // We aren't testing the chalk library, so strip off the colors/styles it adds

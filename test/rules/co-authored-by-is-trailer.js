@@ -1,4 +1,4 @@
-import { test } from 'tap'
+import { test } from '../common.mjs'
 import Rule from '../../lib/rules/co-authored-by-is-trailer.js'
 import Commit from '../../lib/gitlint-parser.js'
 import Validator from '../../index.js'
